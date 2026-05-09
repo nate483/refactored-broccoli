@@ -1,0 +1,24 @@
+name: Simple Bot
+
+on:
+  issues:
+    types: [opened]
+  pull_request:
+    types: [opened]
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Greeting Bot
+        uses: actions/github-script@v7
+        with:
+          script: |
+            if (context.payload.issue) {
+              github.rest.issues.createComment({
+                issue_number: context.payload.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: '👋 Thanks for opening this issue! Our bot will help you soon.'
+              })
+            }
