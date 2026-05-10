@@ -3,7 +3,7 @@ name: Simple Bot
 on:
   issues :
     types : [opened]
-  pull-requests : 
+  pull_request: 
     types: [opened]
 
 permissions: 
