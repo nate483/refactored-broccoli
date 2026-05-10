@@ -1,9 +1,9 @@
 name: Simple Bot
 
 on:
-  issues:
-    types: [opened]
-  pull_request:
+permissions: 
+  issues: write
+  pull requests : write
     types: [opened]
 
 jobs:
