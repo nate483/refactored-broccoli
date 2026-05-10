@@ -1,12 +1,16 @@
 name: Simple Bot
 
 on:
-permissions: 
-  issues: write
-  pull requests : write
+  issues :
+    types : [opened]
+  pull requests : 
     types: [opened]
 
-jobs:
+permissions: 
+  issues : write
+  pull-requests: write
+
+jobs :
   bot:
     runs-on: ubuntu-latest
     steps:
